@@ -15,7 +15,7 @@ function walk(dir, out = []) {
   return out;
 }
 
-const parseVer = (v) => String(v).replace(/^[^0-9]*/, "").split(".").map((n) => parseInt(n, 10) || 0);
+const parseVer = (v) => String(v).replace(/^[^0-9]*/, "").split(".").map((n) => Number.parseInt(n, 10) || 0);
 export function bumpKind(current, latest) {
   const [a, b, c] = parseVer(current);
   const [x, y, z] = parseVer(latest);
@@ -23,6 +23,21 @@ export function bumpKind(current, latest) {
   if (y !== b) return "minor";
   if (z !== c) return "patch";
   return "none";
+}
+
+
+/** Linear scan for Markdown link targets (no backtracking regex). */
+function markdownHrefs(text) {
+  const hrefs = [];
+  let i = 0;
+  while ((i = text.indexOf("](", i)) !== -1) {
+    const start = i + 2;
+    let end = start;
+    while (end < text.length && text[end] !== ")" && !/\s/.test(text[end])) end++;
+    if (end > start && text[end] === ")") hrefs.push(text.slice(start, end));
+    i = end + 1;
+  }
+  return hrefs;
 }
 
 /**
@@ -59,8 +74,7 @@ export function scout(target, { registry = {} } = {}) {
   // 2. Broken relative links in Markdown docs (docs drift)
   for (const file of files.filter((f) => f.endsWith(".md"))) {
     const text = readFileSync(file, "utf8");
-    for (const match of text.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)) {
-      const href = match[1];
+    for (const href of markdownHrefs(text)) {
       if (/^(https?:|mailto:|#)/.test(href)) continue;
       const dest = resolve(dirname(file), href.split("#")[0]);
       if (!existsSync(dest)) {
@@ -84,7 +98,7 @@ export function scout(target, { registry = {} } = {}) {
   const documented = existsSync(examplePath)
     ? new Set([...readFileSync(examplePath, "utf8").matchAll(/^([A-Z][A-Z0-9_]*)=/gm)].map((m) => m[1]))
     : new Set();
-  for (const name of [...used].sort()) {
+  for (const name of [...used].sort((a, b) => a.localeCompare(b))) {
     if (!documented.has(name)) {
       findings.push({
         id: `env:${name}`,

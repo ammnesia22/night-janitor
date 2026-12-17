@@ -1,4 +1,6 @@
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 /**
  * Verifier agent: trust, but verify. A fix only counts if the target's own
@@ -7,9 +9,16 @@ import { spawnSync } from "node:child_process";
  */
 
 export function runTests(target, { timeoutMs = 5 * 60 * 1000 } = {}) {
-  const run = spawnSync("npm", ["test", "--silent"], {
-    cwd: target, encoding: "utf8", timeout: timeoutMs
-  });
+  const npmCli = [
+    process.env.npm_execpath,
+    join(dirname(process.execPath), "..", "lib", "node_modules", "npm", "bin", "npm-cli.js"),
+    join(dirname(process.execPath), "node_modules", "npm", "bin", "npm-cli.js")
+  ].find((candidate) => candidate && existsSync(candidate));
+  const run = npmCli
+    ? spawnSync(process.execPath, [npmCli, "test", "--silent"], {
+        cwd: target, encoding: "utf8", timeout: timeoutMs
+      })
+    : { status: 1, stdout: "", stderr: "npm-cli.js not found next to node" };
   return {
     passed: run.status === 0,
     output: `${run.stdout ?? ""}\n${run.stderr ?? ""}`.trim().slice(-1500)
