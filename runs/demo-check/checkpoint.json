@@ -1,0 +1,106 @@
+{
+  "startedAt": "2026-12-17T09:51:12.337Z",
+  "cycles": 1,
+  "done": {
+    "fix:dep:left-pad-demo:1.0.3": {
+      "at": "2026-12-17T09:51:18.951Z",
+      "result": {
+        "outcome": "fixed",
+        "detail": "bumped left-pad-demo to ^1.0.3 in package.json (lockfile refresh left for CI)"
+      }
+    },
+    "fix:dep:big-framework:3.0.0": {
+      "at": "2026-12-17T09:51:18.952Z",
+      "result": {
+        "outcome": "left-for-human",
+        "detail": "big-framework ^2.0.0 -> 3.0.0 (major)"
+      }
+    },
+    "fix:link:README.md:api.md": {
+      "at": "2026-12-17T09:51:18.953Z",
+      "result": {
+        "outcome": "fixed",
+        "detail": "repointed README.md link api.md -> docs/api.md"
+      }
+    },
+    "fix:env:SAMPLE_API_KEY": {
+      "at": "2026-12-17T09:51:18.954Z",
+      "result": {
+        "outcome": "fixed",
+        "detail": "documented SAMPLE_API_KEY in .env.example"
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "dep:left-pad-demo:1.0.3",
+      "kind": "outdated-dependency",
+      "severity": "safe-fix",
+      "detail": "left-pad-demo ^1.0.0 -> 1.0.3 (patch)",
+      "data": {
+        "name": "left-pad-demo",
+        "section": "dependencies",
+        "from": "^1.0.0",
+        "to": "1.0.3",
+        "bump": "patch"
+      }
+    },
+    {
+      "id": "dep:big-framework:3.0.0",
+      "kind": "outdated-dependency",
+      "severity": "needs-human",
+      "detail": "big-framework ^2.0.0 -> 3.0.0 (major)",
+      "data": {
+        "name": "big-framework",
+        "section": "dependencies",
+        "from": "^2.0.0",
+        "to": "3.0.0",
+        "bump": "major"
+      }
+    },
+    {
+      "id": "link:README.md:api.md",
+      "kind": "broken-doc-link",
+      "severity": "safe-fix",
+      "detail": "README.md links to missing api.md",
+      "data": {
+        "file": "README.md",
+        "href": "api.md"
+      }
+    },
+    {
+      "id": "env:SAMPLE_API_KEY",
+      "kind": "undocumented-env",
+      "severity": "safe-fix",
+      "detail": "SAMPLE_API_KEY is read in code but missing from .env.example",
+      "data": {
+        "name": "SAMPLE_API_KEY"
+      }
+    },
+    {
+      "id": "todo:src/index.mjs:1",
+      "kind": "todo",
+      "severity": "report-only",
+      "detail": "src/index.mjs:1 // TODO: replace demo greeting with i18n",
+      "data": {}
+    }
+  ],
+  "actions": [
+    {
+      "outcome": "fixed",
+      "detail": "bumped left-pad-demo to ^1.0.3 in package.json (lockfile refresh left for CI)"
+    },
+    {
+      "outcome": "left-for-human",
+      "detail": "big-framework ^2.0.0 -> 3.0.0 (major)"
+    },
+    {
+      "outcome": "fixed",
+      "detail": "repointed README.md link api.md -> docs/api.md"
+    },
+    {
+      "outcome": "fixed",
+      "detail": "documented SAMPLE_API_KEY in .env.example"
+    }
+  ]
+}

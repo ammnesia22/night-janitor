@@ -1,0 +1,2 @@
+# Setup
+Run npm test.

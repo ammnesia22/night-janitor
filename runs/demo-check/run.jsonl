@@ -1,0 +1,16 @@
+{"ts":"2026-12-17T09:51:18.917Z","event":"shift.start","target":"/tmp/sample-repo","hours":0.01,"intervalMin":1,"stateDir":"/home/hatch/workspace/night-shift/night-janitor/runs/demo-check","resumedCycles":0}
+{"ts":"2026-12-17T09:51:18.935Z","event":"omega.checkpoint","superstep":0,"next":["cycle"]}
+{"ts":"2026-12-17T09:51:18.942Z","event":"cycle.start","cycle":1,"target":"/tmp/sample-repo"}
+{"ts":"2026-12-17T09:51:18.945Z","event":"scout.done","cycle":1,"findings":5}
+{"ts":"2026-12-17T09:51:18.952Z","event":"task.done","key":"fix:dep:left-pad-demo:1.0.3"}
+{"ts":"2026-12-17T09:51:18.952Z","event":"task.done","key":"fix:dep:big-framework:3.0.0"}
+{"ts":"2026-12-17T09:51:18.953Z","event":"task.done","key":"fix:link:README.md:api.md"}
+{"ts":"2026-12-17T09:51:18.954Z","event":"task.done","key":"fix:env:SAMPLE_API_KEY"}
+{"ts":"2026-12-17T09:51:19.732Z","event":"cycle.done","cycle":1,"fixed":3,"tirion":0,"leftForHuman":1,"tests":"pass","sonarGate":"not-configured"}
+{"ts":"2026-12-17T09:51:19.737Z","event":"omega.checkpoint","superstep":1,"next":["report"]}
+{"ts":"2026-12-17T09:51:19.812Z","event":"omega.checkpoint","superstep":2,"next":["final"]}
+{"ts":"2026-12-17T09:51:19.813Z","event":"omega.checkpoint","superstep":3,"next":[]}
+{"ts":"2026-12-17T09:51:19.814Z","event":"omega.checkpoint","superstep":3,"next":[]}
+{"ts":"2026-12-17T09:51:19.815Z","event":"omega.workflow","status":"succeeded","output":"Night shift summary: Cycle 1: 5 findings, 3 fixed, 1 left for a human, tests pass."}
+{"ts":"2026-12-17T09:51:54.927Z","event":"heartbeat","minutesLeft":0}
+{"ts":"2026-12-17T09:51:54.927Z","event":"shift.end","cycles":1,"report":"/home/hatch/workspace/night-shift/night-janitor/runs/demo-check/morning-report.md"}

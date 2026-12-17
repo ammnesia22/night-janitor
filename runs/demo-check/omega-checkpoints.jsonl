@@ -1,0 +1,5 @@
+{"ts":"2026-12-17T09:51:18.935Z","phase":"after_superstep","superstep":0,"next":["cycle"]}
+{"ts":"2026-12-17T09:51:19.737Z","phase":"after_superstep","superstep":1,"next":["report"]}
+{"ts":"2026-12-17T09:51:19.812Z","phase":"after_superstep","superstep":2,"next":["final"]}
+{"ts":"2026-12-17T09:51:19.813Z","phase":"after_superstep","superstep":3,"next":[]}
+{"ts":"2026-12-17T09:51:19.814Z","phase":"finished","superstep":3,"next":[]}

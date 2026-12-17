@@ -1,0 +1,1 @@
+{"name": "sample-repo", "version": "1.0.0", "type": "module", "scripts": {"test": "node --test"}, "dependencies": {"left-pad-demo": "^1.0.0", "big-framework": "^2.0.0"}}
